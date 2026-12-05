@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: daily
     open-pull-requests-limit: 10
+    ignore:
+      # eslint-plugin-react ne supporte pas encore eslint 10 (retirer quand ce sera le cas).
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
     groups:
       # Toutes les mises à jour mineures et correctifs dans une seule PR.
       npm-minor-patch:
