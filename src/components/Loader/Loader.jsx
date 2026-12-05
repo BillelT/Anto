@@ -65,7 +65,7 @@ export default function Loader({ progress, handleStart }) {
 
   useEffect(() => {
     const loadingMetaInnerText = loadingMeta.current.innerText;
-    const loadingChar = loadingMetaInnerText.split("").map((char, index) => {
+    const loadingChar = loadingMetaInnerText.split("").map((char) => {
       const span = document.createElement("span");
       span.innerText = char;
       span.style.display = "inline-block";

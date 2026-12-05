@@ -7,13 +7,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 ///////////////////////////////////////////
 
-export default function Guitar({ guitarColorIndex, isAnimationEnded }) {
+export default function Guitar({ isAnimationEnded }) {
   const guitar = useRef();
   const guitarGroup = useRef();
   const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth > 780);
   const [offsetX, setOffsetX] = useState(isLargeScreen ? 0 : 0.2);
   const { scene } = useGLTF("./experience/models/Guitarr.glb");
 
+  // TODO: changement de couleur de la guitare (guitarColorIndex), voir TODO.md.
   // /**
   //  * Material Variables
   //  */
