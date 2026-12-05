@@ -2,12 +2,6 @@ import { useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate,
-} from "react-router-dom";
 import Index from "./pages/index.jsx";
 import "./App.css";
 import Cursor from "./components/Cursor/Cursor.jsx";
@@ -61,34 +55,21 @@ function App() {
 
   return (
     <>
-      <Router>
-        {isCursorActive && (
-          <Cursor
-            isStarted={isStarted}
-            isAnimationEnded={isAnimationEnded}
-            isCursorActive={isCursorActive}
-          />
-        )}
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Index
-                lenis={lenis}
-                isStarted={isStarted}
-                handleStart={handleStart}
-                isAnimationEnded={isAnimationEnded}
-                handleAnimationSkipped={handleAnimationSkipped}
-                isCursorActive={isCursorActive}
-              />
-            }
-          />
-          {/* <Route path="/projects" element={<Projects />} />
-        <Route path="/gallery" element={<Gallery />} />
-        <Route path="/about" element={<About />} /> */}
-          <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
-      </Router>
+      {isCursorActive && (
+        <Cursor
+          isStarted={isStarted}
+          isAnimationEnded={isAnimationEnded}
+          isCursorActive={isCursorActive}
+        />
+      )}
+      <Index
+        lenis={lenis}
+        isStarted={isStarted}
+        handleStart={handleStart}
+        isAnimationEnded={isAnimationEnded}
+        handleAnimationSkipped={handleAnimationSkipped}
+        isCursorActive={isCursorActive}
+      />
     </>
   );
 }

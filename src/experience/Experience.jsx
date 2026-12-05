@@ -7,8 +7,6 @@ import {
 } from "@react-three/drei";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-// import { Perf } from "r3f-perf";
-// import Debug from "./utils/Debug";
 
 /** Custom import */
 import Guitar from "./world/Guitar.jsx";
@@ -35,10 +33,6 @@ export default function Experience({ isAnimationEnded, guitarColorIndex }) {
 
   return (
     <>
-      {/* Debug & Perf */}
-      {/* <Debug /> */}
-      {/* <Perf position="top-left" /> */}
-
       {/* Light & Environment */}
       <Environment preset="studio" environmentIntensity={0.75} />
 

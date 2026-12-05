@@ -3,7 +3,23 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
+    open-pull-requests-limit: 10
     groups:
-      security-and-minor:
+      # Toutes les mises à jour mineures et correctifs dans une seule PR.
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
         update-types: [minor, patch]
+      # Tous les correctifs de sécurité dans une seule PR.
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    groups:
+      actions:
+        patterns: ["*"]
